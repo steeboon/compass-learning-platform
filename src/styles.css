@@ -1,0 +1,641 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  color: #2e241c;
+  background: #fbf7ef;
+  font-family: Inter, system-ui, sans-serif;
+  --ink: #2e241c;
+  --muted: #6f6258;
+  --line: #e4d6c6;
+  --paper: #fffaf2;
+  --clay: #c98d55;
+  --cedar: #8a5f3d;
+  --sage: #6f8064;
+  --blue: #365f73;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.top-nav {
+  align-items: center;
+  background: rgba(251, 247, 239, 0.9);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 18px clamp(18px, 4vw, 56px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand,
+.top-nav nav,
+.button,
+.auth-panel div,
+.reflection div {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.brand {
+  font-weight: 800;
+}
+
+.top-nav nav {
+  gap: 18px;
+}
+
+.icon-button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.compass-mark,
+.course-icon {
+  align-items: center;
+  background: #efe1cd;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--cedar);
+  display: inline-flex;
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+  min-height: calc(100vh - 76px);
+}
+
+.hero-media {
+  background:
+    linear-gradient(180deg, rgba(46, 36, 28, 0.1), rgba(46, 36, 28, 0.5)),
+    url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80') center/cover;
+}
+
+.hero-copy,
+.wellness-hero,
+.account-head {
+  padding: clamp(28px, 7vw, 88px);
+}
+
+.hero-copy {
+  align-self: center;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: var(--cedar);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 16px;
+}
+
+.primary {
+  background: var(--cedar);
+  color: #fffaf2;
+}
+
+.subtle {
+  background: #fffaf2;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.course-grid,
+.account-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.course-card,
+.account-course,
+.auth-panel,
+.lesson-card,
+.reflection,
+.chart-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(87, 65, 45, 0.08);
+}
+
+.course-card {
+  min-height: 240px;
+  padding: 24px;
+  position: relative;
+}
+
+.course-card.muted {
+  color: #786c62;
+}
+
+.card-arrow {
+  bottom: 22px;
+  position: absolute;
+  right: 22px;
+}
+
+.auth-wrap {
+  display: grid;
+  min-height: calc(100vh - 76px);
+  place-items: center;
+  padding: 28px;
+}
+
+.auth-panel {
+  max-width: 480px;
+  padding: 30px;
+  width: 100%;
+}
+
+.auth-panel h1 {
+  font-size: 48px;
+}
+
+label {
+  color: var(--muted);
+  display: grid;
+  font-weight: 700;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+input,
+textarea {
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 12px;
+  width: 100%;
+}
+
+.full {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.account-head {
+  align-items: center;
+  background: #efe7da;
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress-ring {
+  border-radius: 50%;
+  display: grid;
+  height: 142px;
+  place-items: center;
+  width: 142px;
+}
+
+.progress-ring div {
+  align-items: center;
+  background: var(--paper);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  height: 108px;
+  justify-content: center;
+  width: 108px;
+}
+
+.progress-ring strong {
+  font-size: 28px;
+}
+
+.progress-ring span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.account-course {
+  padding: 24px;
+}
+
+.meter,
+.top-progress {
+  background: #eadfd2;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.meter span,
+.top-progress span {
+  background: var(--sage);
+  display: block;
+  height: 100%;
+}
+
+.wellness-hero {
+  align-items: start;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  min-height: calc(100vh - 76px);
+}
+
+.module-preview {
+  border-left: 1px solid var(--line);
+}
+
+.module-preview div {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+  padding: 18px 24px;
+}
+
+.module-preview span {
+  color: var(--cedar);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.course-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.course-rail {
+  background: #efe7da;
+  border-right: 1px solid var(--line);
+  height: 100vh;
+  overflow: auto;
+  padding: 18px;
+  position: sticky;
+  top: 0;
+}
+
+.rail-brand {
+  margin-bottom: 22px;
+}
+
+.progress-block {
+  display: grid;
+  margin: 16px 0 28px;
+  place-items: center;
+}
+
+.rail-module {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.rail-module p {
+  color: var(--cedar);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.rail-module h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.rail-module a {
+  align-items: center;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+.rail-module a.active {
+  background: var(--paper);
+  font-weight: 800;
+}
+
+.lesson-stage {
+  padding: clamp(18px, 4vw, 48px);
+}
+
+.top-progress {
+  margin-bottom: 24px;
+}
+
+.lesson-card,
+.reflection {
+  margin: 0 auto 18px;
+  max-width: 1040px;
+  padding: clamp(22px, 4vw, 42px);
+}
+
+.lesson-card h1 {
+  font-size: clamp(42px, 5vw, 66px);
+}
+
+.intro {
+  font-size: 18px;
+  max-width: 760px;
+}
+
+.curve,
+.practice-grid,
+.diagnostic-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.curve {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.curve button,
+.practice-grid button {
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  gap: 8px;
+  min-height: 140px;
+  padding: 18px;
+  text-align: left;
+}
+
+.curve button.selected,
+.practice-grid button.saved,
+.branch-buttons button.selected,
+.likert button.selected {
+  background: #ecdbc3;
+  border-color: var(--cedar);
+}
+
+.curve span,
+.practice-grid span {
+  font-weight: 800;
+}
+
+.curve small,
+.practice-grid small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.diagnostic-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+}
+
+.question-list {
+  display: grid;
+  gap: 10px;
+  max-height: 620px;
+  overflow: auto;
+  padding-right: 8px;
+}
+
+.likert {
+  align-items: center;
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 12px;
+}
+
+.likert span {
+  line-height: 1.4;
+}
+
+.likert div,
+.branch-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.likert button,
+.branch-buttons button {
+  background: #fffaf2;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 36px;
+  min-width: 36px;
+}
+
+.chart-panel {
+  align-self: start;
+  padding: 20px;
+  position: sticky;
+  top: 24px;
+}
+
+.disclaimer {
+  background: #edf1e6;
+  border-radius: 8px;
+  color: #485641;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px;
+}
+
+.calculator {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.calculator label {
+  grid-template-columns: 180px minmax(0, 1fr) 70px;
+  align-items: center;
+}
+
+.cost-results {
+  background: #edf1e6;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 1fr auto;
+  padding: 18px;
+}
+
+.cost-results strong {
+  font-size: 24px;
+}
+
+.practice-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.protocol,
+.voice {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.protocol ol {
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 2;
+  margin: 0;
+  padding: 20px 20px 20px 42px;
+}
+
+.voice label {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(160px, 1fr) minmax(120px, 1fr) 80px;
+  margin: 0;
+}
+
+.voice span {
+  background: var(--blue);
+  border-radius: 8px;
+  color: white;
+  min-width: 48px;
+  padding: 8px;
+}
+
+.reflection textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+  margin: 0 auto;
+  max-width: 1040px;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .wellness-hero,
+  .diagnostic-grid,
+  .course-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-media {
+    min-height: 38vh;
+  }
+
+  .course-grid,
+  .account-grid,
+  .curve,
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-rail {
+    height: auto;
+    position: relative;
+  }
+
+  .chart-panel {
+    position: static;
+  }
+
+  .account-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 44px;
+  }
+
+  .calculator label,
+  .likert,
+  .voice label {
+    grid-template-columns: 1fr;
+  }
+}
